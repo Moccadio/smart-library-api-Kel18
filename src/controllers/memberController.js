@@ -22,5 +22,16 @@ export const MemberController = {
     } catch (err) {
       res.status(400).json({ error: err.message });
     }
-  }
+  },
+
+  async deleteMember(req, res) {
+  try {
+    const { id } = req.params;
+    const result = await MemberModel.delete(id);
+    res.json(result);
+    } catch (err) {
+      res.status(400).json({ error: err.message });
+    }
+  },
+  
 };

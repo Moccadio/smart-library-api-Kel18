@@ -3,12 +3,14 @@ import { CategoryModel } from '../models/categoryModel.js';
 export const CategoryController = {
   async getCategories(req, res) {
     try {
-      const categories = await CategoryModel.getAll();
+      const { name } = req.query; // 🔥 ambil query param
+      const categories = await CategoryModel.getAll(name);
       res.json(categories);
     } catch (err) {
       res.status(500).json({ error: err.message });
     }
   },
+
   async addCategory(req, res) {
     try {
       const category = await CategoryModel.create(req.body.name);

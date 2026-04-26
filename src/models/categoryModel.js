@@ -1,10 +1,21 @@
 import { pool } from '../config/db.js';
 
 export const CategoryModel = {
-  async getAll() {
-    const result = await pool.query('SELECT * FROM categories ORDER BY name ASC');
+  async getAll(name) {
+    let query = 'SELECT * FROM categories';
+    let values = [];
+
+    if (name) {
+      query += ' WHERE name ILIKE $1';
+      values.push(`%${name}%`);
+    }
+
+    query += ' ORDER BY name ASC';
+
+    const result = await pool.query(query, values);
     return result.rows;
   },
+
   async create(name) {
     const query = 'INSERT INTO categories (name) VALUES ($1) RETURNING *';
     const result = await pool.query(query, [name]);
