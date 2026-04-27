@@ -18,5 +18,26 @@ export const CategoryController = {
     } catch (err) {
       res.status(400).json({ error: err.message });
     }
+  },
+
+  async updateCategory(req, res) {
+  try {
+    const category = await CategoryModel.update(
+      req.params.id,
+      req.body.name
+    );
+    res.json(category);
+  } catch (err) {
+    res.status(400).json({ error: err.message });
   }
+},
+
+async deleteCategory(req, res) {
+  try {
+    const result = await CategoryModel.delete(req.params.id);
+    res.json(result);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+}
 };
